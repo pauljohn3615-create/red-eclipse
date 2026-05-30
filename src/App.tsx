@@ -1,7 +1,18 @@
 import { useState } from "react";
 
+interface Character {
+  name: string;
+  title: string;
+  color: string;
+  image: string;
+  weapon: string;
+  power: string;
+  abilities: string[];
+  desc: string;
+}
+
 export default function RedEclipseWebsite() {
-  const [selectedCharacter, setSelectedCharacter] = useState(null);
+  const [selectedCharacter, setSelectedCharacter] = useState<Character | null>(null);
 
   const characters = [
     {
