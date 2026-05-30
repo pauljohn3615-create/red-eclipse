@@ -1,7 +1,18 @@
 import { useState } from "react";
 
+interface Character {
+  name: string;
+  title: string;
+  color: string;
+  image: string;
+  weapon: string;
+  power: string;
+  abilities: string[];
+  desc: string;
+}
+
 export default function RedEclipseWebsite() {
-  const [selectedCharacter, setSelectedCharacter] = useState(null);
+  const [selectedCharacter, setSelectedCharacter] = useState<Character | null>(null);
 
   const characters = [
     {
@@ -286,7 +297,7 @@ export default function RedEclipseWebsite() {
                   </h3>
 
                   <div className="grid gap-4">
-                    {selectedCharacter.abilities.map((ability, index) => (
+                    {selectedCharacter.abilities.map((ability: string, index: number) => (
                       <div
                         key={index}
                         className="bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-lg"
